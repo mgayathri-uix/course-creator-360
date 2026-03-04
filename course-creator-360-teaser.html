@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Course Creator 360 — Your Knowledge Is Worth More</title><link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"><style>
+:root{--bk:#F7F9F8;--sf:#FFFFFF;--s2:#EFF5F4;--teal:#0B8C7A;--teal2:#0DADA0;--teal-p:rgba(11,140,122,.09);--teal-b:rgba(11,140,122,.2);--yel:#F4C430;--yel2:#F9D65A;--yel-p:rgba(244,196,48,.12);--yel-b:rgba(244,196,48,.3);--ink:#0D1F1C;--tx:#4A6560;--mu:#9AB5B0;--rl:#DDE8E6;--coral:#E8533A;--cor-p:rgba(232,83,58,.09)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bk);color:var(--ink);font-family:'Sora',sans-serif;overflow-x:hidden}
+
+/* TOP BAR */
+.topbar{background:var(--teal);padding:10px 52px;display:flex;align-items:center;justify-content:center;gap:20px}
+.tb-t{font-family:'Space Mono',monospace;font-size:11px;color:rgba(255,255,255,.75);letter-spacing:.08em}
+.tb-t strong{color:#fff}
+.tb-sep{color:rgba(255,255,255,.3)}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:16px 52px;background:rgba(247,249,248,.97);border-bottom:1px solid var(--rl);backdrop-filter:blur(12px)}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:34px;height:34px;background:var(--teal);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff}
+.logo-name{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.03em}
+.logo-name span{color:var(--teal)}
+.nav-badge{background:var(--yel-p);color:#7A6000;font-size:11px;font-weight:700;padding:5px 14px;border-radius:100px;border:1px solid var(--yel-b);letter-spacing:.02em}
+.nav-pill{background:var(--teal);color:#fff;font-size:13px;font-weight:700;padding:9px 22px;border-radius:8px;text-decoration:none;transition:background .2s,transform .2s,box-shadow .2s;letter-spacing:-.01em}
+.nav-pill:hover{background:var(--teal2);transform:translateY(-1px);box-shadow:0 8px 24px rgba(11,140,122,.25)}
+
+/* HERO — full-width stacked, not split */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--rl);padding:100px 52px 0;background:var(--sf)}
+/* big teal arc top-right */
+.hero::before{content:'';position:absolute;top:-280px;right:-280px;width:700px;height:700px;background:radial-gradient(circle,rgba(11,140,122,.07) 0%,transparent 60%);pointer-events:none}
+/* yellow glow bottom-left */
+.hero::after{content:'';position:absolute;bottom:-100px;left:-100px;width:500px;height:400px;background:radial-gradient(circle,rgba(244,196,48,.1) 0%,transparent 65%);pointer-events:none}
+
+.hero-inner{position:relative;z-index:1;max-width:1100px;margin:0 auto}
+
+.kicker{display:inline-flex;align-items:center;gap:8px;background:var(--teal-p);border:1px solid var(--teal-b);color:var(--teal);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 16px;border-radius:100px;margin-bottom:32px;opacity:0;animation:up .5s .1s forwards}
+.kicker-dot{width:6px;height:6px;border-radius:50%;background:var(--teal)}
+
+h1{font-size:clamp(48px,6vw,88px);font-weight:800;line-height:1.0;letter-spacing:-.04em;color:var(--ink);margin-bottom:28px;opacity:0;animation:up .8s .2s forwards;max-width:900px}
+h1 em{font-style:italic;font-weight:700;color:var(--teal)}
+h1 .hl-yel{color:var(--ink);background:var(--yel);padding:0 8px;border-radius:4px;display:inline}
+
+.hero-sub{font-size:19px;font-weight:400;color:var(--tx);line-height:1.72;max-width:640px;margin-bottom:44px;opacity:0;animation:up .7s .35s forwards}
+.hero-sub strong{color:var(--ink);font-weight:600}
+
+.cta-row{display:flex;align-items:center;gap:20px;margin-bottom:72px;opacity:0;animation:up .6s .48s forwards}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--teal);color:#fff;font-size:16px;font-weight:700;padding:16px 36px;border-radius:10px;text-decoration:none;transition:background .2s,transform .2s,box-shadow .2s;letter-spacing:-.01em}
+.btn:hover{background:var(--teal2);transform:translateY(-2px);box-shadow:0 14px 36px rgba(11,140,122,.3)}
+.arr{transition:transform .2s}
+.btn:hover .arr{transform:translateX(4px)}
+.cta-proof{display:flex;align-items:center;gap:12px}
+.cta-avatars{display:flex}
+.cta-av{width:30px;height:30px;border-radius:50%;background:var(--teal-p);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--teal);margin-left:-8px}
+.cta-av:first-child{margin-left:0}
+.cta-proof-text{font-size:13px;font-weight:400;color:var(--tx)}
+.cta-proof-text strong{color:var(--ink);font-weight:700}
+
+/* knowledge value cards — horizontal row at hero bottom */
+.value-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--rl);border-top:1px solid var(--rl);margin:0 -52px;opacity:0;animation:fi .7s .85s forwards}
+.val-card{background:#fff;padding:24px 28px;position:relative;transition:background .2s}
+.val-card:hover{background:var(--s2)}
+.val-card.featured{background:var(--teal);color:#fff}
+.val-label{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin-bottom:8px}
+.val-card.featured .val-label{color:rgba(255,255,255,.55)}
+.val-topic{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:6px;line-height:1.3;letter-spacing:-.02em}
+.val-card.featured .val-topic{color:#fff}
+.val-price{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;color:var(--teal)}
+.val-card.featured .val-price{color:var(--yel2)}
+.val-tag{display:inline-block;margin-top:10px;font-size:10px;font-weight:600;padding:3px 10px;border-radius:100px}
+.val-tag.un{background:var(--cor-p);color:var(--coral);border:1px solid rgba(232,83,58,.2)}
+.val-tag.ok{background:var(--teal-p);color:var(--teal);border:1px solid var(--teal-b)}
+
+/* MIDDLE: 3-STEP SYSTEM */
+.system{background:var(--sf);border-top:1px solid var(--rl)}
+.sys-header{padding:80px 52px 60px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;border-bottom:1px solid var(--rl)}
+.sys-hl{font-size:clamp(40px,5vw,66px);font-weight:800;line-height:1.06;letter-spacing:-.04em;color:var(--ink)}
+.sys-hl em{font-style:italic;color:var(--teal)}
+.sys-desc{font-size:15px;font-weight:400;color:var(--tx);line-height:1.82;max-width:400px}
+.sys-desc strong{color:var(--ink);font-weight:600}
+
+.sys-steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--rl)}
+.sys-step{background:#fff;padding:48px 40px;position:relative;overflow:hidden;transition:background .25s}
+.sys-step:hover{background:var(--bk)}
+.ss-accent{position:absolute;top:0;left:0;right:0;height:3px}
+.ss-accent.c{background:var(--teal)}
+.ss-accent.l{background:var(--yel)}
+.ss-accent.s{background:var(--coral)}
+.ss-tag{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 14px;border-radius:100px;margin-bottom:20px}
+.ss-tag.c{background:var(--teal-p);color:var(--teal);border:1px solid var(--teal-b)}
+.ss-tag.l{background:var(--yel-p);color:#7A6000;border:1px solid var(--yel-b)}
+.ss-tag.s{background:var(--cor-p);color:var(--coral);border:1px solid rgba(232,83,58,.2)}
+.ss-num{font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:16px;opacity:.1;color:var(--ink)}
+.ss-name{font-size:22px;font-weight:700;color:var(--ink);margin-bottom:10px;line-height:1.2;letter-spacing:-.03em}
+.ss-name em{font-style:italic;color:var(--teal)}
+.ss-desc{font-size:14px;font-weight:400;color:var(--tx);line-height:1.72}
+.ss-result{display:flex;align-items:center;gap:8px;margin-top:24px;font-family:'Space Mono',monospace;font-size:10px;font-weight:400;color:var(--teal);letter-spacing:.04em}
+.ss-result::before{content:'→';font-weight:700}
+
+/* CLIFFHANGER */
+.cliff{padding:110px 52px;background:var(--ink);position:relative;overflow:hidden}
+.cliff::before{content:'';position:absolute;top:-200px;right:-200px;width:700px;height:700px;background:radial-gradient(circle,rgba(11,140,122,.12) 0%,transparent 60%);pointer-events:none}
+.cliff::after{content:'';position:absolute;bottom:-200px;left:-100px;width:600px;height:500px;background:radial-gradient(circle,rgba(244,196,48,.06) 0%,transparent 65%);pointer-events:none}
+.cliff-in{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+
+.cliff-kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(11,140,122,.18);border:1px solid rgba(11,140,122,.3);color:var(--teal2);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 16px;border-radius:100px;margin-bottom:24px}
+h2.cliff-hl{font-size:clamp(44px,5.5vw,72px);font-weight:800;line-height:1.06;letter-spacing:-.04em;color:#fff;margin-bottom:20px}
+h2.cliff-hl em{font-style:italic;color:var(--teal2)}
+h2.cliff-hl .yel{color:var(--yel2)}
+.cliff-body{font-size:16px;font-weight:400;color:rgba(247,249,248,.5);line-height:1.8;margin-bottom:36px;max-width:440px}
+.cliff-body strong{color:#fff;font-weight:600}
+.btn-teal{display:inline-flex;align-items:center;gap:10px;background:var(--teal);color:#fff;font-size:16px;font-weight:700;padding:16px 36px;border-radius:10px;text-decoration:none;transition:background .2s,transform .2s,box-shadow .2s;letter-spacing:-.01em}
+.btn-teal:hover{background:var(--teal2);transform:translateY(-2px);box-shadow:0 12px 32px rgba(11,140,122,.35)}
+.cliff-note{display:block;font-size:12px;font-weight:400;color:rgba(247,249,248,.3);letter-spacing:.04em;margin-top:12px}
+.cliff-note span{color:var(--teal2);font-weight:600}
+
+/* LOCKED MODULE STACK */
+.mod-wrap{position:relative}
+.mod-lbl{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:12px}
+.mod{background:#141F1C;border:1px solid rgba(255,255,255,.07);border-radius:12px;overflow:hidden;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.mod-head{padding:16px 24px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;background:#0D1510}
+.mod-title{font-size:14px;font-weight:700;color:#fff;letter-spacing:-.01em}
+.mod-title span{color:var(--teal2)}
+.mod-badge{font-family:'Space Mono',monospace;font-size:9px;color:var(--teal2);background:rgba(11,140,122,.15);border:1px solid rgba(11,140,122,.25);padding:4px 12px;border-radius:100px;letter-spacing:.06em;text-transform:uppercase}
+.mod-items{display:flex;flex-direction:column;gap:1px;background:rgba(255,255,255,.04);filter:blur(4px);opacity:.18;user-select:none;pointer-events:none}
+.mod-item{background:#141F1C;padding:15px 24px;display:flex;align-items:center;gap:14px}
+.mi-phase{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;color:var(--teal2);letter-spacing:.06em;text-transform:uppercase;min-width:64px}
+.mi-c{flex:1}
+.mi-name{font-size:14px;font-weight:600;color:#fff;margin-bottom:2px;letter-spacing:-.01em}
+.mi-sub{font-size:11px;font-weight:400;color:rgba(255,255,255,.3);letter-spacing:.02em}
+.mi-tag{font-size:10px;font-weight:700;padding:3px 10px;border-radius:100px;white-space:nowrap}
+.mi-tag.t{background:rgba(11,140,122,.15);color:#5ECFBE;border:1px solid rgba(11,140,122,.25)}
+.mi-tag.y{background:rgba(244,196,48,.1);color:#D4A800;border:1px solid rgba(244,196,48,.2)}
+.mod-ov{position:absolute;inset:0;top:50px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:rgba(10,17,14,.85);backdrop-filter:blur(3px)}
+.lock-i{font-size:28px}
+.lock-l{font-size:20px;font-weight:800;color:#fff;letter-spacing:-.03em}
+.lock-l span{color:var(--teal2)}
+.lock-s{font-family:'Space Mono',monospace;font-size:10px;color:rgba(255,255,255,.3);letter-spacing:.06em}
+
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.rev{opacity:0;transform:translateY(14px);transition:opacity .65s ease,transform .65s ease}
+.rev.on{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+</style></head><body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span class="tb-t"><strong>40,000+</strong> Course Creators</span>
+  <span class="tb-sep">&middot;</span>
+  <span class="tb-t"><strong>$30M+</strong> in Digital Sales Generated</span>
+  <span class="tb-sep">&middot;</span>
+  <span class="tb-t">Dr. Destini Copp &mdash; <strong>25+ Years in Marketing</strong></span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-mark">CC</div>
+    <div class="logo-name"><span>Course</span> Creator 360</div>
+  </div>
+  <div class="nav-badge">&#127775; 40,000+ Creators &mdash; $30M+ in Sales</div>
+  <a href="#" class="nav-pill">Start Creating &rarr;</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="kicker"><div class="kicker-dot"></div>The Complete Course Creation System</div>
+    <h1>Your Knowledge Is Worth<br><span class="hl-yel">More</span> Than You're<br><em>Charging For It.</em></h1>
+    <p class="hero-sub">Course Creator 360 gives you the <strong>complete system</strong> to create, launch, and scale an online course &mdash; from your first idea to your first five figures. You already have the knowledge. What you need is the system.</p>
+    <div class="cta-row">
+      <a href="#" class="btn">Start Creating <span class="arr">&rarr;</span></a>
+      <div class="cta-proof">
+        <div class="cta-avatars">
+          <div class="cta-av">A</div><div class="cta-av">M</div><div class="cta-av">S</div><div class="cta-av">J</div>
+        </div>
+        <div class="cta-proof-text">Join <strong>40,000+ creators</strong> already building</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- knowledge value strip -->
+  <div class="value-strip">
+    <div class="val-card">
+      <div class="val-label">Your expertise</div>
+      <div class="val-topic">Marketing &amp; Social Media</div>
+      <div class="val-price">Underpriced</div>
+      <div class="val-tag un">&#8595; Not monetized</div>
+    </div>
+    <div class="val-card">
+      <div class="val-label">Your expertise</div>
+      <div class="val-topic">Fitness &amp; Nutrition</div>
+      <div class="val-price">Underpriced</div>
+      <div class="val-tag un">&#8595; Not monetized</div>
+    </div>
+    <div class="val-card featured">
+      <div class="val-label">With CC360</div>
+      <div class="val-topic">Your Course, Your Price</div>
+      <div class="val-price">$297 &mdash; $2,997+</div>
+      <div class="val-tag ok">&#8593; You set the rate</div>
+    </div>
+    <div class="val-card">
+      <div class="val-label">Your expertise</div>
+      <div class="val-topic">Tech &amp; Software Skills</div>
+      <div class="val-price">Underpriced</div>
+      <div class="val-tag un">&#8595; Not monetized</div>
+    </div>
+    <div class="val-card">
+      <div class="val-label">Your expertise</div>
+      <div class="val-topic">Business &amp; Finance</div>
+      <div class="val-price">Underpriced</div>
+      <div class="val-tag un">&#8595; Not monetized</div>
+    </div>
+  </div>
+</section>
+
+<!-- THE SYSTEM -->
+<section class="system">
+  <div class="sys-header rev">
+    <h2 class="sys-hl">Stop overthinking.<br><em>Start building.</em></h2>
+    <p class="sys-desc">Hundreds of creators have used the CC360 system to go from idea to income &mdash; <strong>step-by-step guidance on creation, marketing, and scaling</strong> that actually works for real people with real audiences. No experience required. No guesswork.</p>
+  </div>
+  <div class="sys-steps">
+    <div class="sys-step rev">
+      <div class="ss-accent c"></div>
+      <div class="ss-tag c">&#9997;&#65039; Phase 1</div>
+      <div class="ss-num">01</div>
+      <div class="ss-name"><em>Create</em> Your Course</div>
+      <p class="ss-desc">Design a course that sells before you finish building it. From topic validation and curriculum design to recording and packaging &mdash; with AI tools built in to cut production time in half.</p>
+      <div class="ss-result">Idea to ready-to-launch course</div>
+    </div>
+    <div class="sys-step rev d1">
+      <div class="ss-accent l"></div>
+      <div class="ss-tag l">&#128293; Phase 2</div>
+      <div class="ss-num">02</div>
+      <div class="ss-name"><em>Launch</em> and Sell</div>
+      <p class="ss-desc">Your first launch doesn&apos;t need a huge audience. The CC360 launch system shows you how to turn a small, warm list into real sales &mdash; with landing pages, email sequences, and a live launch playbook.</p>
+      <div class="ss-result">First sales within your first launch</div>
+    </div>
+    <div class="sys-step rev d2">
+      <div class="ss-accent s"></div>
+      <div class="ss-tag s">&#128200; Phase 3</div>
+      <div class="ss-num">03</div>
+      <div class="ss-name"><em>Scale</em> to Five Figures</div>
+      <p class="ss-desc">Once you&apos;ve proven your course sells, it&apos;s time to automate, grow your audience, and run evergreen funnels that generate income around the clock &mdash; without launching over and over.</p>
+      <div class="ss-result">Consistent monthly income, on autopilot</div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIFFHANGER -->
+<section class="cliff">
+  <div class="cliff-in">
+    <div class="rev">
+      <div class="cliff-kicker">&#128218; Inside the System</div>
+      <h2 class="cliff-hl">Your first<br><span class="yel">five figures</span><br>are <em>closer</em><br>than you think.</h2>
+      <p class="cliff-body"><strong>You already have the knowledge.</strong> Dr. Destini Copp built Course Creator 360 for exactly this moment &mdash; when you know you have something worth teaching but you&apos;re not sure where to start. The complete system is here. 40,000+ creators have already used it. You&apos;re next.</p>
+      <a href="#" class="btn-teal">Start Creating &rarr;</a>
+      <span class="cliff-note">Join free &middot; <span>full access to the system</span> &middot; 40,000+ creators</span>
+    </div>
+    <div class="mod-wrap rev d2">
+      <div class="mod-lbl">// complete course system &mdash; access required</div>
+      <div class="mod">
+        <div class="mod-head">
+          <div class="mod-title"><span>CC360</span> Complete Course System</div>
+          <div class="mod-badge">Access Required</div>
+        </div>
+        <div class="mod-items">
+          <div class="mod-item"><div class="mi-phase">Create</div><div class="mi-c"><div class="mi-name">Profitable Course Design Blueprint</div><div class="mi-sub">topic validation &middot; curriculum map &middot; AI production tools</div></div><div class="mi-tag t">Phase 1</div></div>
+          <div class="mod-item"><div class="mi-phase">Create</div><div class="mi-c"><div class="mi-name">Record, Edit &amp; Package Like a Pro</div><div class="mi-sub">studio setup &middot; screen recording &middot; student experience design</div></div><div class="mi-tag t">Phase 1</div></div>
+          <div class="mod-item"><div class="mi-phase">Launch</div><div class="mi-c"><div class="mi-name">Your First Launch Playbook</div><div class="mi-sub">landing pages &middot; email sequences &middot; small list, big results</div></div><div class="mi-tag y">Phase 2</div></div>
+          <div class="mod-item"><div class="mi-phase">Launch</div><div class="mi-c"><div class="mi-name">Sell Without a Big Audience</div><div class="mi-sub">beta launch strategy &middot; early-bird pricing &middot; word of mouth</div></div><div class="mi-tag y">Phase 2</div></div>
+          <div class="mod-item"><div class="mi-phase">Scale</div><div class="mi-c"><div class="mi-name">Evergreen Funnel &amp; Automation System</div><div class="mi-sub">set once, sell forever &middot; email automation &middot; paid traffic basics</div></div><div class="mi-tag t">Phase 3</div></div>
+        </div>
+        <div class="mod-ov">
+          <div class="lock-i">&#128274;</div>
+          <div class="lock-l">Access <span>Required</span></div>
+          <div class="lock-s">// start free &middot; full system access</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+const els=document.querySelectorAll('.rev');
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('on')),{threshold:.08});
+els.forEach(el=>io.observe(el));
+</script>
+</body></html>
